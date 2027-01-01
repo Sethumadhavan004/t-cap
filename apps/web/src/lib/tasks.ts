@@ -13,6 +13,7 @@ export const tasksApi = {
   move: (b: { id: string; to: string; compact?: boolean; sure?: boolean; in?: OpenIn }) => api.post<Opened>('/api/tasks/move', b),
   steps: (id: string) => api.get<Checkpoints>(`/api/tasks/steps?id=${encodeURIComponent(id)}`),
   done: (id: string, done: boolean) => api.post<{ ok: true }>('/api/tasks/done', { id, done }),
+  share: (on: boolean) => api.post<{ ok: true }>('/api/tasks/share', { on }),
   set: (id: string, b: Partial<Pick<Place, 'name' | 'on' | 'work' | 'model'>>) => api.patch<{ ok: true }>(`/api/tasks/places/${encodeURIComponent(id)}`, b),
   add: (b: { tool: string; preset: string; key?: string; model?: string } | { account: string }) => api.post<{ id: string }>('/api/tasks/places', b),
   remove: (id: string) => api.del<{ ok: true }>(`/api/tasks/places/${encodeURIComponent(id)}`),

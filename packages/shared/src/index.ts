@@ -75,7 +75,7 @@ export interface ProviderView extends ProviderConfig {
 export type ModelRef = string;
 
 /** The release, in one place: /api/health, the MCP client name and the package files all say this. */
-export const T_CAP_VERSION = '0.3.0';
+export const T_CAP_VERSION = '0.4.0';
 
 export function parseModelRef(ref: ModelRef): { providerId: string; modelId: string } {
   const i = ref.indexOf('/');
@@ -468,6 +468,8 @@ export interface TasksView {
   vscode?: { helper: boolean };
   /** Where a chat was opened last. */
   last?: OpenIn;
+  /** Your tools may look up and read each other's chats, when you ask them to. */
+  share: boolean;
   /** Whose models can answer in Claude Code or OpenCode, for adding a place. */
   makers: { preset: string; name: string; connected: boolean; keyUrl?: string }[];
 }

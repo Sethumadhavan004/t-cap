@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 (January 2027)
+
+- **Any task, in any tool.** Say "use T-Cap, go on with the basket task from Claude" in a connected tool, and it gets the whole chat. It is off until you tick *My tools may read each other's chats* under **Your tools**, and a company account's chats are never given out this way.
+
 ## 0.3.0 (January 2027)
 
 The first public version: every chat you have in your coding tools, in one small window, to go on with where you like.

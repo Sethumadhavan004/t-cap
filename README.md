@@ -32,6 +32,25 @@ npm run shortcut
 
 Then **Ctrl+Alt+T** opens T-Cap from anywhere, and it is in your Start menu.
 
+## First, let it see everything
+
+T-Cap can only share what it can see. Do this once, and every tool can go on with the work of every other:
+
+1. **Your tools:** tick every tool and account you use. Their chats appear by themselves, old ones too. There is nothing to import, and new ones keep coming in.
+2. **Mark your company account** as one, in the same place. Then its chats never go to another tool without your yes. What a tool saves to the shared memory is for all of them, so don't connect the company account if that is a problem.
+3. **Tick *My tools may read each other's chats*,** also there, if you want to ask for a chat from inside another tool.
+4. **My tools:** press **Connect** under each tool, then close that tool and open it again. It only notices T-Cap when it starts.
+5. **Bring your old notes:** if Claude Code has notes about your projects, click **Memory** (or the number of notes) on *My tools* and press **Bring them here**.
+
+**Something is missing? It is most likely one of these, not a bug:**
+
+- The tool isn't ticked, isn't connected, or was open when you connected it.
+- The chat isn't on this computer. Chats from a website, a cloud task or another computer can't be read.
+- It belongs to a company account. Only you can move those, in T-Cap.
+- T-Cap is closed. Start it with `npm start`.
+
+**What never comes along:** a tool's private thinking, anything that looks like a key, and what commands printed in Antigravity's app, which keeps that locked.
+
 ## What you do with it
 
 1. **Go on where you stopped.** In the middle is the chat that takes the least to finish: one that asked you something, has a step left, or stopped at a limit. **Resume** asks where: a terminal, VS Code, or the Claude or Codex app if you have it. The window closes by itself once the chat is open. *Continue* has the next few, *All chats* finds the older ones.
@@ -39,6 +58,7 @@ Then **Ctrl+Alt+T** opens T-Cap from anywhere, and it is in your Start menu.
 3. **Use two accounts side by side.** T-Cap finds a second Claude Code folder by itself. Under **Your tools** you add another account, or another company's model, such as DeepSeek in Claude Code, and untick what you don't use.
 4. **Give every tool the same rules, skills and tool servers.** On *My tools*, a filled block means "it's there". Drag a thing onto a tool, and it is there in that tool's own format. **Ctrl+Z** takes it back.
 5. **Let your tools share a memory.** Press **Connect** on *My tools*. What one tool learned about your project, the others can look up. You can ask in the chat, too: "use T-Cap and get my deploy skill from Claude Code".
+6. **Go on with any task, in any tool, without leaving it.** Under **Your tools**, tick *My tools may read each other's chats*. Then say in Codex: "use T-Cap, go on with the basket task from Claude", and it reads all of it. Chats of a company account stay out of this.
 
 ![My tools: a row for each skill, a column for each tool, and a filled block where a tool has it](docs/pictures/my-tools.jpg)
 
@@ -65,6 +85,7 @@ node ~/.config/t-cap/t-cap-sync.mjs remove
 | Rules, skills, tool servers, agents and prompts into your tools, with undo | Works with Claude Code, Codex, OpenCode and Antigravity, but T-Cap's rules weren't tried in Antigravity. **Cursor and Gemini CLI were never tried for real:** for them we follow the documentation |
 | Rules in Cursor | You copy them by hand. Cursor keeps them in its own settings, where no program can put them |
 | Memory that all your tools share | Works |
+| A tool that fetches another one's chat when you ask it to | Works. Tried with the real Claude Code and Codex, and made-up chats. Not yet with Antigravity and OpenCode |
 | Antigravity saving by itself where you stopped | Works with the real `agy` (Windows). Its app reads the same settings, by Google's documentation; **not yet tried there**. The other tools save it when you ask |
 | The small window | Chrome, Edge or Brave. Without one of them, T-Cap opens in your usual browser |
 | Windows | Every change is tested on it, and on Linux. macOS isn't |

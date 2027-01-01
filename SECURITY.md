@@ -11,7 +11,7 @@ T-Cap runs on your own computer, as you. It reads the chats your coding tools ke
 | Who | What they can do |
 |---|---|
 | **You**, in T-Cap's window | Everything |
-| **Your coding tools**, once you press *Connect* | Read and write your shared memory. See what your other tools have, copy a thing from one tool to another by its name, and undo that. Suggest a rule. Nothing else |
+| **Your coding tools**, once you press *Connect* | Read and write your shared memory. See what your other tools have, copy a thing from one tool to another by its name, and undo that. Suggest a rule. **Read each other’s chats only after you ticked that** under *Your tools*, and never those of a company account. Nothing else |
 | **Other programs on your computer** | What you can, as with every program you run. Set `T_CAP_TOKEN`, and T-Cap asks for it |
 | **Websites** you visit | Nothing. T-Cap refuses requests from other sites, and without a token it only answers to `localhost` names, and not when a proxy says that the request comes from another computer |
 | **Other computers** | Nothing, unless you set `HOST`. Then set `T_CAP_TOKEN` too |
@@ -24,6 +24,7 @@ T-Cap is made for one person. It has no roles, so don't share one between people
 - **What takes the least to finish** is worked out on your computer from how each chat ended, without a model. T-Cap keeps one thing of its own: which chats you marked as done.
 - **Moving a chat** writes a copy to `~/.config/t-cap/carried`, readable only for you, and tells the next tool to read it. **So the chat, the code in it and the project's instructions go to the company behind that tool.** Mark an account as a company account, and T-Cap asks before its work goes to one that isn't. Things that look like keys are taken out of the copy, but not when a chat goes to another account of the same tool: that takes over the chat's own file. A copy is deleted after 30 days.
 - **The next tool reads it as a chat between you and another tool.** A web page or a file that talked one tool into something is in there too, as it would be if you resumed the chat itself.
+- **A tool can bring a chat over by itself** when you ask it to (“use T-Cap, go on with the basket task”), once you ticked *My tools may read each other’s chats*. That is the same copy as for a move, without keys, and it goes to the company behind the tool that asks. A web page or file could talk a tool into asking, so leave the tick off if your chats hold what no other company may see, and mark company accounts.
 - **A key of yours for another company's model** goes to that company, in the surroundings of the one tool you start with it. A model without an address of its own for Claude Code goes through T-Cap, with a token instead of the key.
 
 ## Opening a chat
