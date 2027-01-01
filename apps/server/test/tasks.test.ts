@@ -380,7 +380,7 @@ describe('handing a chat on', () => {
     expect(found).toMatchObject({ bad: false, text: expect.stringContaining('FIRSTASK about prices') });
     const got = await ask('go_on_with_chat', { id: /\[id: ([^\]]+)\]/.exec(found.text)![1] });
     expect(got).toMatchObject({ bad: false, text: expect.stringContaining('whole conversation with Claude') });
-    expect((await ask('find_chats', { query: 'nothing like this' })).text).toContain('No chat matches');
+    expect((await ask('find_chats', { query: 'nothing like this' })).text).toMatch(/No chat matches.*isn’t ticked/);
     expect((await ask('go_on_with_chat', { id: 'claude-code:nope' })).bad).toBe(true);
     await c.close();
     app.server.closeAllConnections();

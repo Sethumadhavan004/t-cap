@@ -165,7 +165,7 @@ function buildServer(p: Platform, req: FastifyRequest) {
       async ({ query, project }) =>
         trying(() => {
           const all = p.tasks.find(query, project);
-          if (!all.length) return 'No chat matches. Try fewer words, or none to see the newest.';
+          if (!all.length) return 'No chat matches. Try fewer words, or none to see the newest. If the user is sure it exists, tell them what T-Cap can’t show here: chats of a tool that isn’t ticked under “Your tools” in T-Cap, of a company account, or from a website, the cloud or another computer.';
           return all.map((x) => `- ${x.title} [id: ${x.id}]\n  ${x.tool}, in ${x.folder}, ${x.at.slice(0, 16).replace('T', ' ')} UTC${x.now ? ', going on right now' : ''}${x.asked ? `\n  Last asked: ${x.asked}` : ''}`).join('\n');
         }),
     );

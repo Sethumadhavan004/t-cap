@@ -32,6 +32,25 @@ npm run shortcut
 
 Then **Ctrl+Alt+T** opens T-Cap from anywhere, and it is in your Start menu.
 
+## First, let it see everything
+
+T-Cap can only share what it can see. Do this once, and every tool can go on with the work of every other:
+
+1. **Your tools:** tick every tool and account you use. Their chats appear by themselves, old ones too. There is nothing to import, and new ones keep coming in.
+2. **Mark your company account** as one, in the same place. Then its chats never go to another tool without your yes. What a tool saves to the shared memory is for all of them, so don't connect the company account if that is a problem.
+3. **Tick *My tools may read each other's chats*,** also there, if you want to ask for a chat from inside another tool.
+4. **My tools:** press **Connect** under each tool, then close that tool and open it again. It only notices T-Cap when it starts.
+5. **Bring your old notes:** if Claude Code has notes about your projects, click **Memory** (or the number of notes) on *My tools* and press **Bring them here**.
+
+**Something is missing? It is most likely one of these, not a bug:**
+
+- The tool isn't ticked, isn't connected, or was open when you connected it.
+- The chat isn't on this computer. Chats from a website, a cloud task or another computer can't be read.
+- It belongs to a company account. Only you can move those, in T-Cap.
+- T-Cap is closed. Start it with `npm start`.
+
+**What never comes along:** a tool's private thinking, anything that looks like a key, and what commands printed in Antigravity's app, which keeps that locked.
+
 ## What you do with it
 
 1. **Go on where you stopped.** In the middle is the chat that takes the least to finish: one that asked you something, has a step left, or stopped at a limit. **Resume** asks where: a terminal, VS Code, or the Claude or Codex app if you have it. The window closes by itself once the chat is open. *Continue* has the next few, *All chats* finds the older ones.

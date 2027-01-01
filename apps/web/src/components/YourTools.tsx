@@ -35,7 +35,7 @@ export function YourTools({ open, onClose, view, onOpened }: { open: boolean; on
         />
         <span>
           <span className="font-semibold">My tools may read each other’s chats</span>
-          <span className="block text-ink-2">Then you can say in any connected tool: “use T-Cap, go on with the basket task from Claude”. Chats of a company account stay out of it.</span>
+          <span className="block text-ink-2">Then you can say in one: “use T-Cap, go on with the basket task from Claude”. Press Connect on My tools first, and start that tool again. Chats of a company account stay out of it.</span>
         </span>
       </label>
       {!add && (
