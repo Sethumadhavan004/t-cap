@@ -1,0 +1,32 @@
+{
+  "name": "t-cap",
+  "private": true,
+  "version": "0.3.0",
+  "license": "Apache-2.0",
+  "description": "T-Cap: every chat you have in Claude Code, Codex, Antigravity and OpenCode, in one small window. Go on with it where you like.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "start": "node scripts/t-cap.mjs",
+    "stop": "node scripts/t-cap.mjs stop",
+    "shortcut": "node scripts/t-cap.mjs shortcut",
+    "server": "node apps/server/dist/index.js",
+    "dev": "concurrently -n server,web -c blue,magenta \"npm:dev -w apps/server\" \"npm:dev -w apps/web\"",
+    "build": "npm run build -w apps/web && npm run build -w apps/server",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p apps/server --noEmit && tsc -p apps/web --noEmit",
+    "e2e": "node scripts/e2e.mjs",
+    "licenses": "node scripts/licenses.mjs"
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.11.0"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

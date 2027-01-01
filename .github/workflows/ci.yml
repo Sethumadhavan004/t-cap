@@ -1,0 +1,43 @@
+name: CI
+on:
+  push:
+  pull_request:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  build-test:
+    # T-Cap runs on people's laptops, so Windows is a first-class target: path handling,
+    # file modes and process spawning all differ there.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [22, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Audit production dependencies
+        if: matrix.os == 'ubuntu-latest' && matrix.node == 22
+        run: npm audit --omit=dev --audit-level=high
+      - name: Browser end-to-end
+        if: matrix.os == 'ubuntu-latest' && matrix.node == 22
+        run: |
+          npm i --no-save playwright
+          npx playwright install --with-deps chromium
+          npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.os == 'ubuntu-latest' && matrix.node == 22
+        with:
+          name: e2e-screenshots
+          path: e2e-shots

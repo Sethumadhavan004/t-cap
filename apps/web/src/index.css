@@ -1,0 +1,392 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/familjen-grotesk/index.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+/*
+ * How T-Cap looks.
+ *
+ * Your coding tools are the one loud thing: big blocks in their own colours. The look is there to
+ * tell them apart at a glance, and for nothing else.
+ *
+ *  1. Colour means whose tool it is. Nothing else is coloured, so nothing else can be mistaken
+ *     for it. Buttons, links and focus are ink. Green, amber and red are for states, with a word.
+ *  2. Your next task is solid ink, because it is the thing you move. Everything else is quieter.
+ *  3. Flat: no blur, no glow, no gradients, no cards inside cards. Only what floats has an edge.
+ *  4. Square corners. The round thing is a tool, so you know it by its shape.
+ *  5. Labels are sentences in one typeface. No capitals, no codes.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --desk: #e2e5e0;
+  --sheet: #fcfdfb;
+  --plate: #fcfdfb;
+  --well: #eceeea;
+  --line: #c3c7c0;
+  --line-strong: #7c8079;
+  --ink: #111210;
+  --ink-2: #3c3f3a;
+  --ink-3: #52564f;
+  --inv-bg: #111210;
+  --inv-fg: #ffffff;
+  --inv-fg-2: #b9bdb5;
+  --ok: #0f6b47;
+  --ok-wash: #d6ebdf;
+  --warn: #8f4a00;
+  --warn-wash: #f7e3c8;
+  --danger: #b3202e;
+  --danger-wash: #f8dcdc;
+  --on-danger: #ffffff;
+  --scrim: rgb(17 18 16 / 0.45);
+  --edge: rgb(17 18 16 / 0.17);
+
+  /* One colour for each maker (src/lib/makers.ts). */
+  --mk-sim: #8b9188; /* no colour: nobody sells it */
+  --mk-anthropic: #dc6d43;
+  --mk-openai: #006e4a;
+  --mk-gemini: #2f62d4;
+  --mk-openrouter: #6f3aa6;
+  --mk-groq: #a3231f;
+  --mk-mistral: #dd9d00;
+  --mk-deepseek: #33388f;
+  --mk-xai: #3a3d42;
+  --mk-together: #0a7286;
+  --mk-ollama: #666c64;
+  --mk-lmstudio: #567a1c;
+  --mk-custom: #7c5a40;
+  --mk-cursor: #a03a78;
+  --mk-opencode: #56606c;
+  --mk-spare-a: #8c2f5c;
+  --mk-spare-b: #2f6580;
+  --mk-spare-c: #85600f;
+  --mk-spare-d: #4a6b4d;
+  --mk-spare-e: #5a3f78;
+
+  --lift: 0 2px 0 var(--edge);
+  --lift-2: 0 4px 0 var(--edge);
+  --carried: 0 8px 0 rgb(17 18 16 / 0.14);
+  --over: 0 0 0 1px var(--line), 0 14px 0 -6px rgb(17 18 16 / 0.16);
+
+  /* The menu at the left. */
+  --menu: 196px;
+
+  --dur-instant: 80ms;
+  --dur-quick: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 360ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dark {
+  color-scheme: dark;
+  --desk: #0e0f10;
+  --sheet: #1a1c1e;
+  --plate: #1f2224;
+  --well: #25282b;
+  --line: #35383c;
+  --line-strong: #7d8187;
+  --ink: #f1f1ec;
+  --ink-2: #cacbc5;
+  --ink-3: #a3a59e;
+  --inv-bg: #f1f1ec;
+  --inv-fg: #111210;
+  --inv-fg-2: #55584f;
+  --ok: #5fcf99;
+  --ok-wash: #12301f;
+  --warn: #f0a75a;
+  --warn-wash: #38240e;
+  --danger: #ff8080;
+  --danger-wash: #3d1719;
+  --on-danger: #111210;
+  --scrim: rgb(0 0 0 / 0.62);
+  --edge: rgb(0 0 0 / 0.6);
+  /* The dark ones, lifted until they stand off the page. */
+  --mk-openai: #0a7d56;
+  --mk-openrouter: #8350ba;
+  --mk-deepseek: #4a50b8;
+  --mk-xai: #565b62;
+  --mk-groq: #b93530;
+  --mk-cursor: #b4508d;
+  --mk-opencode: #6b7582;
+  --carried: 0 8px 0 rgb(0 0 0 / 0.5);
+  --over: 0 0 0 1px var(--line), 0 14px 0 -6px rgb(0 0 0 / 0.5);
+}
+
+@theme inline {
+  --color-desk: var(--desk);
+  --color-sheet: var(--sheet);
+  --color-plate: var(--plate);
+  --color-well: var(--well);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-inv-bg: var(--inv-bg);
+  --color-inv-fg: var(--inv-fg);
+  --color-inv-fg-2: var(--inv-fg-2);
+  --color-ok: var(--ok);
+  --color-ok-wash: var(--ok-wash);
+  --color-warn: var(--warn);
+  --color-warn-wash: var(--warn-wash);
+  --color-danger: var(--danger);
+  --color-danger-wash: var(--danger-wash);
+  --color-on-danger: var(--on-danger);
+  --color-scrim: var(--scrim);
+  --shadow-lift: var(--lift);
+  --shadow-over: var(--over);
+}
+
+@theme {
+  --font-sans: 'Familjen Grotesk Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+}
+
+/* In layers, so a utility class on an element always wins over these. */
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    background: var(--desk);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 440;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  h1, h2, h3 { font-weight: 620; text-wrap: balance; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  ::selection { background: var(--ink); color: var(--desk); }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .num, table { font-variant-numeric: tabular-nums; }
+  .scrollbar-thin { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+  /* A small heading above a control or a list. */
+  .caption { font-weight: 600; font-size: 14px; line-height: 18px; color: var(--ink); }
+}
+
+@layer components {
+  /* ───────────── the things you work with ───────────── */
+
+  /* Agent: solid ink. It is what you move, so it is the strongest thing on the page. */
+  .agent { display: inline-flex; align-items: center; min-height: 48px; max-width: 100%; padding: 5px 14px 6px; background: var(--inv-bg); color: var(--inv-fg); font-weight: 600; font-size: 16px; line-height: 20px; white-space: nowrap; text-align: left; user-select: none; }
+  .agent .name { display: block; overflow: hidden; text-overflow: ellipsis; }
+  .agent[data-size='sm'] { min-height: 28px; font-size: 14px; line-height: 18px; padding: 4px 11px 5px; }
+
+  /* Skill: a square chip. Tool server: a round one. Prompt: a notched one. */
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; max-width: 100%; padding: 0 11px; background: var(--well); color: var(--ink); font-weight: 540; font-size: 14px; line-height: 18px; white-space: nowrap; user-select: none; }
+  .chip .name { overflow: hidden; text-overflow: ellipsis; }
+  .chip[data-size='sm'] { height: 26px; font-size: 13.5px; padding: 0 9px; }
+  .chip[data-kind='mcp'] { border-radius: 99px; padding: 0 12px; }
+  .chip[data-kind='rule'] { border-radius: 0; box-shadow: inset 4px 0 0 var(--ink); padding-left: 14px; }
+  .chip[data-kind='mcp'] { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .chip[data-kind='prompt'] { clip-path: polygon(0 0, 100% 0, 100% 100%, 9px 100%, 0 calc(100% - 9px)); }
+
+  /* In your hand, everything is on a plate of its own. */
+  [data-carried] { box-shadow: var(--carried); }
+  .chip[data-carried] { background: var(--plate); }
+
+  [data-drag] { cursor: grab; touch-action: none; }
+  [data-drag]:hover > .agent { background: var(--ink-2); }
+  [data-drag]:hover > .chip { background: var(--line); }
+  [data-dragging='true'] { opacity: 0.3; }
+
+  /* ───────────── places you can drop on ───────────── */
+  /* A tool on Tasks: chosen, or about to take the chat in your hand. */
+  .tab { position: relative; transition: translate var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick); }
+  .tab[aria-pressed='true'] { box-shadow: inset 0 0 0 2.5px var(--ink), inset 0 0 0 4.5px var(--sheet); }
+  .tab[data-look='carry'], .tab[data-look='ready'] { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .tab[data-look='over'] { outline: 3px solid var(--ink); outline-offset: 2px; translate: 0 -3px; }
+  .tab[data-look='refuse'] { outline: 2px dashed var(--danger); outline-offset: 2px; }
+  .chat { cursor: grab; }
+  .chat[data-dragging='true'] { opacity: .4; }
+  /* ───────────── carrying ───────────── */
+  [data-drag] { user-select: none; }
+  body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select: none; }
+  .drag-ghost { position: absolute; left: 0; top: 0; will-change: transform; }
+  /* An agent is held in the middle. Smaller things hang beside the pointer, so you can read what is under it. */
+  .drag-ghost > * { translate: 12px 14px; animation: lift 160ms var(--ease-out); }
+  .drag-ghost > .agent { translate: -50% -50%; }
+  @keyframes lift { from { scale: 0.94; } }
+  .say {
+    position: absolute;
+    translate: -50% -100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 440px;
+    padding: 5px 11px 6px;
+    background: var(--inv-bg);
+    color: var(--inv-fg);
+    font-weight: 560;
+    font-size: 14px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  .say[data-refuse] { background: var(--danger); color: var(--on-danger); }
+  .say[data-quiet] { background: var(--plate); color: var(--ink); box-shadow: var(--lift); }
+  /* The moment something lands. */
+  .settled { animation: settled 320ms var(--ease-out); }
+  @keyframes settled { from { outline: 6px solid var(--ink); outline-offset: 2px; } }
+
+  /* ───────────── my tools (pages/Tools.tsx) ───────────── */
+  /* A column for each tool, in its maker's colour. A row for each thing. A filled block where a tool has it. */
+  .bay { --name: clamp(280px, 27vw, 420px); --col: 118px; min-width: calc(var(--name) + var(--cols) * var(--col)); }
+  .bay-table { position: relative; }
+  .bay-row { position: relative; display: grid; grid-template-columns: var(--name) repeat(var(--cols), minmax(0, 1fr)); align-items: center; height: 38px; }
+  .bay-row:not(.bay-heads):hover .bay-name, .bay-row[data-active] .bay-name { background: var(--well); }
+  .bay-name { position: sticky; left: 0; z-index: 4; display: flex; align-items: center; gap: 12px; align-self: stretch; min-width: 0; padding: 0 12px 0 24px; background: var(--sheet); }
+  .bay-group { position: sticky; left: 0; z-index: 4; width: fit-content; min-width: var(--name); display: flex; align-items: flex-end; height: 42px; padding: 0 12px 7px 24px; background: var(--sheet); font-size: 15px; line-height: 20px; }
+  .bay-cell { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-width: 0; align-self: stretch; }
+  .bay-heads { position: sticky; top: 0; z-index: 8; height: 74px; background: var(--sheet); }
+  .bay-heads .bay-name { z-index: 9; }
+  .bay-head { display: flex; flex-direction: column; justify-content: center; width: 100%; height: 66px; padding: 0 14px 2px; transition: translate var(--dur-quick) var(--ease-out); }
+  .bay-head[data-drag]:hover { translate: 0 -2px; }
+  .bay-tcap { height: 62px; }
+  .bay-tcap:has(.tcap-saves) { height: 88px; }
+  .bay-tcap .bay-name { background: var(--well); }
+  .bay-tcap::before { content: ''; position: absolute; inset: 0; background: var(--well); }
+  .count { display: inline-block; animation: count 420ms var(--ease-snap); }
+  @keyframes count { from { translate: 0 -7px; } }
+
+  .rail { position: absolute; inset-block: 0; left: calc(var(--name) + (100% - var(--name)) * var(--i) / var(--cols)); width: calc((100% - var(--name)) / var(--cols)); pointer-events: none; transition: background var(--dur-quick); }
+  .rail[data-look='carry'], .rail[data-look='ready'] { background: color-mix(in oklab, var(--maker) 9%, transparent); }
+  .rail[data-look='over'] { background: color-mix(in oklab, var(--maker) 26%, transparent); }
+  .rail[data-look='refuse'] { background: repeating-linear-gradient(135deg, var(--danger-wash) 0 6px, transparent 6px 12px); }
+
+  /* The tool has it: a block of the tool's colour. The tool reads it from another tool's folder: the same, in outline. */
+  .has, .lacks { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; width: calc(100% - 6px); height: 32px; font-weight: 600; font-size: 13.5px; line-height: 18px; }
+  .has { background: var(--maker); color: var(--on-maker); transition: filter var(--dur-quick); }
+  .has[data-drag]:hover { filter: brightness(1.1); }
+  .has[data-look='through'], .has[data-look='from'], .has[data-look='none'] { background: color-mix(in oklab, var(--maker) 18%, var(--sheet)); color: var(--ink); }
+  .has[data-look='differs'] { background: var(--warn-wash); color: var(--warn); box-shadow: inset 0 0 0 2px var(--warn); }
+  .has[data-look='ghost'] { background: color-mix(in oklab, var(--maker) 34%, var(--sheet)); box-shadow: inset 0 0 0 2px var(--maker); }
+  .has[data-look='busy'] { background: color-mix(in oklab, var(--maker) 34%, var(--sheet)); animation: waiting 600ms ease-in-out infinite alternate; }
+  @keyframes waiting { to { opacity: 0.45; } }
+  /* The same three, small, beside a tool's name. */
+  .mark { display: block; width: 20px; height: 20px; background: var(--maker); }
+  .mark[data-look='through'], .mark[data-look='from'] { background: color-mix(in oklab, var(--maker) 18%, var(--sheet)); box-shadow: inset 0 0 0 2px var(--maker); }
+  .mark[data-look='differs'] { background: var(--warn-wash); box-shadow: inset 0 0 0 2px var(--warn); }
+  .mark[data-look='none'] { background: var(--well); }
+  /* The moment it is there: the block fills. */
+  .fills { animation: fills 320ms var(--ease-out) both; }
+  @keyframes fills { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  /* It doesn't: an empty block, which you can click. */
+  .lacks { background: var(--well); color: transparent; }
+  .bay-row:hover .lacks:not(:disabled), .lacks:focus-visible { color: var(--ink-3); }
+  .lacks:not(:disabled):hover { background: var(--line); color: var(--ink); }
+  .lacks:disabled { opacity: 0.4; }
+  @media (hover: none) { .lacks:not(:disabled) { color: var(--ink-3); } }
+  .tcap-in { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 6px; width: calc(100% - 6px); height: 36px; background: var(--inv-bg); color: var(--inv-fg); font-weight: 600; font-size: 14px; }
+  .tcap-in:hover { background: var(--ink-2); }
+  .bay-cell:has(.tcap-saves) { align-content: center; row-gap: 6px; }
+  .tcap-saves { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; height: 24px; color: var(--ink-2); font-size: 13px; white-space: nowrap; }
+  .tcap-saves:hover { color: var(--ink); }
+  .tcap-saves i { position: relative; flex: none; width: 24px; height: 14px; border-radius: 7px; background: var(--ink-3, var(--ink-2)); opacity: .55; transition: background var(--dur-quick), opacity var(--dur-quick); }
+  .tcap-saves i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 5px; background: var(--sheet); transition: translate var(--dur-quick) var(--ease-out); }
+  .tcap-saves[aria-checked='true'] i { background: var(--inv-bg); opacity: 1; }
+  .tcap-saves[aria-checked='true'] i::after { translate: 10px 0; }
+  @media (max-width: 767px) {
+    .bay { --name: 150px; --col: 92px; }
+    .bay-name { padding-left: 14px; gap: 8px; }
+    .bay-name > [data-drag] { max-width: 100%; }
+    .bay-group { padding-left: 14px; }
+    .bay-head { padding-inline: 7px; }
+  }
+
+  /* ───────────── the stage (pages/Tasks.tsx) ───────────── */
+  /* The tools are the one round thing here, in full colour. Your next task is ink: it is what you move. */
+  .stage { position: relative; height: 100%; overflow: hidden; container-type: inline-size; }
+  .tool-tile { position: absolute; left: -76px; top: -76px; z-index: 1; width: 152px; height: 152px; text-align: left; will-change: transform; transition: opacity var(--dur-slow) var(--ease-out); }
+  .tool-tile:focus-visible { outline: none; }
+  .tool-tile .face { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; width: 100%; height: 100%; padding: 20px 18px 17px; border-radius: 36px; background: var(--maker); color: var(--on-maker); transition: scale var(--dur-base) var(--ease-snap), translate var(--dur-base) var(--ease-snap), border-radius var(--dur-slow) var(--ease-out); }
+  .tool-tile:hover .face { scale: 1.07; }
+  .tool-tile:active .face { scale: 0.97; }
+  .tool-tile:focus-visible .face { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .tile-name { font-size: 20px; line-height: 22px; }
+  .tile-says { font-size: 15px; line-height: 18px; }
+  .tool-tile .truncate-2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .tool-tile[data-dim] { opacity: .26; }
+  .tool-tile[data-dim]:hover, .tool-tile[data-dim]:focus-visible { opacity: 1; }
+  .tool-tile[data-front] { z-index: 3; }
+  .tool-tile[data-docked] { z-index: 4; }
+  .tool-tile[data-docked]:hover .face { translate: 0 -22px; scale: 1; }
+  /* It is working for you right now. */
+  .tool-tile[data-now] .face::before { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 4px solid var(--maker); animation: tile-pulse 2s var(--ease-out) infinite; }
+  @keyframes tile-pulse { from { scale: 1; opacity: .9; } to { scale: 1.28; opacity: 0; } }
+  /* You carry a chat: the tools that can take it answer. */
+  .tool-tile[data-look='carry'] .face, .tool-tile[data-look='ready'] .face { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .tool-tile[data-look='over'] .face { outline: 5px solid var(--ink); outline-offset: 5px; scale: 1.16; translate: 0 0; }
+  .tool-tile[data-look='refuse'] .face { outline: 3px dashed var(--danger); outline-offset: 4px; }
+  .tool-tile.settled { animation: none; }
+  .tool-tile.settled .face { animation: gulp 420ms var(--ease-snap); }
+  @keyframes gulp { 30% { scale: .88; } 60% { scale: 1.12; } }
+
+  .next-card { position: absolute; z-index: 2; left: 50%; top: 50%; width: min(330px, calc(100% - 48px)); margin: 0; padding: 18px 20px 20px; translate: -50% -50%; background: var(--inv-bg); color: var(--inv-fg); }
+  .next-card.rise { animation: next-in 420ms 120ms var(--ease-out) both; }
+  @keyframes next-in { from { opacity: 0; scale: .9; } }
+  .next-card:focus-visible, .session:focus-visible, .maker-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .next-card[data-dragging='true'] { opacity: .25; }
+  .stage-go { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 18px; background: var(--inv-fg); color: var(--inv-bg); font-weight: 640; font-size: 16px; white-space: nowrap; transition: translate var(--dur-quick) var(--ease-out); }
+  .stage-go.ink { background: #111210; color: #ffffff; }
+  .stage-go:not(:disabled):hover { translate: 0 -2px; }
+  .stage-go:not(:disabled):active { translate: 0 1px; }
+  .stage-go:disabled { opacity: .5; }
+  .stage-go:focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
+
+  .tool-panel { position: absolute; z-index: 5; padding: 22px 24px 20px; overflow-y: auto; scrollbar-width: thin; background: var(--sheet); border-left: 8px solid var(--maker); }
+
+  /* The lines from a tool to its sessions: the only ones there are. They are drawn once, when you open it. */
+  .tree { position: absolute; left: 0; z-index: 2; pointer-events: none; }
+  .tree path { fill: none; stroke-width: 4; stroke-dasharray: 1; animation: draw 420ms 60ms var(--ease-out) both; }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .session-in { animation: session-in 380ms var(--ease-out) both; }
+  @keyframes session-in { from { opacity: 0; translate: 0 -14px; } }
+  .session { background: var(--sheet); border-top: 6px solid var(--maker); cursor: grab; transition: translate var(--dur-quick) var(--ease-out); }
+  .session:hover { translate: 0 2px; }
+  .session[data-dragging='true'] { opacity: .35; }
+
+  .step { animation: step 260ms var(--ease-out) both; }
+  @keyframes step { from { opacity: 0; translate: -8px 0; } }
+  .waits { animation: waiting 700ms ease-in-out infinite alternate; }
+
+  .centre-card { position: absolute; left: 50%; top: 72px; transition: transform 460ms var(--ease-out), opacity 300ms var(--ease-out); animation: centre-in 420ms var(--ease-out) backwards; }
+  @keyframes centre-in { from { transform: translate(-50%, 60px) scale(.8); opacity: 0; } }
+  .centre-card[data-at='behind'] { opacity: 0; pointer-events: none; }
+  .centre-card::after { content: ''; position: absolute; inset: 0; background: var(--desk); opacity: 0; pointer-events: none; transition: opacity 460ms var(--ease-out); }
+  .centre-card[data-at='side']::after { opacity: .5; }
+  .centre-card[data-at='side']:hover::after { opacity: .25; }
+  /* Carried: what is left behind goes pale, and nothing shows through it. */
+  .centre-card .maker-card[data-dragging='true'] { opacity: 1; }
+  .centre-card:has([data-dragging='true'])::after { opacity: .7; }
+  .maker-card { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 20px 22px 20px; cursor: grab; }
+  @container (max-width: 719px) { .tool-tile .face { padding: 17px 13px 14px; } .tool-tile .tile-name { font-size: 23px; line-height: 25px; } .tool-tile .tile-says { font-size: 19px; line-height: 22px; } }
+  @container (max-width: 719px) { .centre-card { top: 108px; } .maker-card { padding: 16px; } .next-card { top: auto; bottom: 14px; translate: -50% 0; width: min(420px, calc(100% - 32px)); } }
+
+  /* ───────────── arriving ───────────── */
+  .rise { animation: rise var(--dur-base) var(--ease-out); }
+  @keyframes rise { from { opacity: 0; translate: 0 10px; } }
+  .side-in { animation: side var(--dur-slow) var(--ease-out); }
+  @keyframes side { from { translate: 60px 0; opacity: 0; } }
+
+  input[type='checkbox'], input[type='radio'] { accent-color: var(--ink); width: 16px; height: 16px; }
+}
+
+/* From one page to another (src/lib/step.ts). */
+::view-transition-group(*) { animation-duration: 340ms; animation-timing-function: var(--ease-out); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
