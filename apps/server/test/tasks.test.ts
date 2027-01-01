@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { FastifyInstance } from 'fastify';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Checkpoints, MoveLook, Opened, TasksView } from '@t-cap/shared';
 import { createApp } from '../src/api/server.js';
@@ -330,6 +332,58 @@ describe('handing a chat on', () => {
     expect(text).not.toContain(KEY);
     expect(fs.readFileSync(/\[picture: (.+?)\]/.exec(text)![1], 'utf8')).toBe('PNGDATA');
     expect(carried(prompt, 'instructions')).toContain('USETABS');
+  });
+
+  it('gives a tool that asks for it the whole chat, once you allowed that, and nothing of the company', async () => {
+    const [id, secret] = [uuid(), uuid()];
+    long(id);
+    claudeChat(secret, [{ ask: 'COMPANYWORK on the merger' }, { say: 'ok' }], { dir: '.claude-2', owner: OWN });
+    expect(() => p.tasks.find()).toThrow(/Your tools/);
+    await expect(p.tasks.handOver(`claude-code:${id}`)).rejects.toThrow(/hasn’t allowed/);
+
+    expect((await view()).share).toBe(false);
+    await api('POST', '/api/tasks/share', { on: true });
+    expect((await view()).share).toBe(true);
+    expect(p.tasks.find()).toHaveLength(2);
+    await api('PATCH', '/api/tasks/places/claude-code-2', { work: true }); // and the yes outlives other settings
+    expect(p.tasks.find().map((x) => x.id)).toEqual([`claude-code:${id}`]);
+    expect(p.tasks.find('prices', 'shop')).toMatchObject([{ title: 'FIRSTASK about prices', folder: shop }]);
+    expect(p.tasks.find('prices', 'another')).toEqual([]);
+    await expect(p.tasks.handOver(`claude-code-2:${secret}`)).rejects.toThrow(/company account/);
+
+    const said = await p.tasks.handOver(`claude-code:${id}`);
+    expect(said).toContain('the user’s whole conversation with Claude');
+    expect(said).not.toMatch(/\b(our|me|I)\b/); // it is told about the user, not spoken to as the user
+    const dir = /It is in (.+?), in /.exec(said)![1];
+    const all = fs.readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('');
+    for (const w of ['FIRSTASK', 'FIRSTOUTPUT', 'NEWTEXT', 'LASTANSWER']) expect(all).toContain(w);
+    expect(all).not.toContain(KEY);
+    expect(windows).toHaveLength(0);
+
+    await api('POST', '/api/tasks/share', { on: false });
+    expect(() => p.tasks.find()).toThrow(/Your tools/);
+  });
+
+  it('is asked for over the connection every tool has, and says how to allow it', async () => {
+    const id = uuid();
+    long(id);
+    await app.listen({ port: 0, host: '127.0.0.1' });
+    const c = new Client({ name: 'test', version: '1.0.0' });
+    await c.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${(app.server.address() as { port: number }).port}/mcp`), { requestInit: { headers: { 'user-agent': 'codex/1.0' } } }));
+    const ask = async (name: string, args: Record<string, unknown>) => {
+      const r = (await c.callTool({ name, arguments: args })) as { isError?: boolean; content: { text: string }[] };
+      return { bad: !!r.isError, text: r.content.map((x) => x.text).join('\n') };
+    };
+    expect(await ask('find_chats', {})).toMatchObject({ bad: true, text: expect.stringContaining('Your tools') });
+    p.tasks.setShare(true);
+    const found = await ask('find_chats', { query: 'prices' });
+    expect(found).toMatchObject({ bad: false, text: expect.stringContaining('FIRSTASK about prices') });
+    const got = await ask('go_on_with_chat', { id: /\[id: ([^\]]+)\]/.exec(found.text)![1] });
+    expect(got).toMatchObject({ bad: false, text: expect.stringContaining('whole conversation with Claude') });
+    expect((await ask('find_chats', { query: 'nothing like this' })).text).toContain('No chat matches');
+    expect((await ask('go_on_with_chat', { id: 'claude-code:nope' })).bad).toBe(true);
+    await c.close();
+    app.server.closeAllConnections();
   });
 
   it('keeps its name and where it came from in the next tool', async () => {

@@ -54,6 +54,7 @@ Press **Connect** on *My tools*. Each tool then starts T-Cap's small client, `~/
 | A tool can | |
 |---|---|
 | `search_memory`, `read_memory` | Look things up |
+| `find_chats`, `go_on_with_chat` | Look up a chat in another tool, and get all of it. Only after you ticked that under *Your tools*, and never a company account's |
 | `remember` | Save a note, or where you stopped (`handoff: true`) |
 | `whats_in_my_tools`, `get_from_tool` | See and use what your other tools have |
 | `put_in_tool`, `undo_last_move` | Copy a thing into a tool, and take that back |

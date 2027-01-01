@@ -35,6 +35,12 @@ export function registerTaskRoutes(app: FastifyInstance, p: Platform) {
     return { ok: true };
   });
 
+  /** May your tools read each other's chats? */
+  app.post('/api/tasks/share', async (req) => {
+    t.setShare(body(req).on === true);
+    return { ok: true };
+  });
+
   app.post('/api/tasks/places', async (req) => t.addPlace(body(req)));
   app.patch('/api/tasks/places/:id', async (req) => {
     await t.setPlace((req.params as { id: string }).id, body(req));

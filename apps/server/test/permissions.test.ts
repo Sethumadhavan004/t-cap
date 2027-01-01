@@ -37,6 +37,7 @@ const ACCESS: Record<string, Access> = {
   'POST /api/tasks/start': 'token',
   'POST /api/tasks/move': 'token',
   'POST /api/tasks/done': 'token',
+  'POST /api/tasks/share': 'token',
   'POST /api/tasks/places': 'token',
   'PATCH /api/tasks/places/:id': 'token',
   'DELETE /api/tasks/places/:id': 'token',

@@ -20,6 +20,8 @@ import { findProgram } from '../lib/program.js';
 import { runCli, versionOf } from '../lib/run.js';
 import { HttpError, truncate } from '../lib/util.js';
 import { PROVIDER_PRESETS, presetById } from '../providers/presets.js';
+import { sameProject } from '../memory/handoffs.js';
+import { scrubSecrets } from '../memory/scrub.js';
 import type { LocalToolbox } from '../toolbox/toolbox.js';
 import { type Apps, atLeastVersion, lookForApps, openLink } from './apps.js';
 import { broughtBy, carry, sizes } from './carry.js';
@@ -63,6 +65,8 @@ interface Settings {
   done: Record<string, string>;
   /** Where a chat was opened last, so that is the first choice the next time. */
   last?: OpenIn;
+  /** Your tools may look up and read each other's chats, when you ask them to. Off until you say so. */
+  share?: boolean;
 }
 interface Who {
   stamp: string;
@@ -130,7 +134,7 @@ export class TasksService {
     try {
       const s = JSON.parse(fs.readFileSync(this.settingsFile(), 'utf8'));
       if (!this.accounts.size && s.who && typeof s.who === 'object') for (const [d, w] of Object.entries(s.who)) this.accounts.set(d, w as Who);
-      return { who: s.who, places: s.places && typeof s.places === 'object' ? s.places : {}, last: OPEN_IN.includes(s.last) ? s.last : undefined, added: Array.isArray(s.added) ? s.added.filter((a: Added) => OPEN.includes(a?.tool) && a.id && a.provider && a.model) : [], done: s.done && typeof s.done === 'object' ? s.done : {} };
+      return { share: s.share === true || undefined, who: s.who, places: s.places && typeof s.places === 'object' ? s.places : {}, last: OPEN_IN.includes(s.last) ? s.last : undefined, added: Array.isArray(s.added) ? s.added.filter((a: Added) => OPEN.includes(a?.tool) && a.id && a.provider && a.model) : [], done: s.done && typeof s.done === 'object' ? s.done : {} };
     } catch {
       return { places: {}, added: [], done: {} };
     }
@@ -394,6 +398,7 @@ export class TasksService {
       notes,
       vscode: code && { helper: hasHelper(code) },
       last: settings.last,
+      share: !!settings.share,
       makers: PROVIDER_PRESETS.filter((x) => x.needsKey).map((x) => ({ preset: x.preset, name: x.name, keyUrl: x.keyUrl, connected: this.p.catalog.list('Provider').some((v) => v.preset === x.preset && v.enabled && this.p.catalog.providerView(v).hasKey) })),
     };
   }
@@ -704,6 +709,49 @@ export class TasksService {
     const size = same ? said : s.all;
     const limit = window ? Math.min(ASK_AT, Math.round(window * 0.6)) : ASK_AT;
     return { how: same ? 'same-chat' : 'files', said, size, limit: said > ASK_AT ? ASK_AT : limit, big: said > ASK_AT || size > limit, fits: !window || size < window * 0.85, compact: Math.min(s.compact, size), leavesWork: place.work && !next.work };
+  }
+
+  // ───────────── a tool asks for another one's chat ─────────────
+
+  setShare(on: boolean): void {
+    const s = this.settings();
+    s.share = on || undefined;
+    this.save(s);
+  }
+
+  /** What tools may have: nothing until you said yes, and never what belongs to a company account. */
+  private shareable(): Listed[] {
+    if (!this.settings().share) throw new HttpError(403, 'The user hasn’t allowed this yet. Tell them: in T-Cap, open “Your tools” and tick “My tools may read each other’s chats”. Then ask again.');
+    return this.chatsOf(this.known())
+      .filter((x) => !x.place.work)
+      .sort((a, b) => b.c.at.localeCompare(a.c.at));
+  }
+
+  find(query = '', project = '', most = 12): { id: string; tool: string; title: string; asked?: string; folder: string; at: string; now?: boolean }[] {
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const out = [];
+    for (const x of this.shareable()) {
+      const c = this.shown(x);
+      if (project && !sameProject(c.project, project) && !sameProject(c.folder, project)) continue;
+      const all = `${c.title} ${c.asked ?? ''} ${c.folder} ${x.place.name}`.toLowerCase();
+      if (!words.every((w) => all.includes(w))) continue;
+      // Titles are made from what was typed, and a key can have been typed.
+      out.push({ id: c.id, tool: x.place.name, title: scrubSecrets(c.title).text, asked: c.asked && scrubSecrets(c.asked).text, folder: c.folder, at: c.at, now: c.now });
+      if (out.length >= most) break;
+    }
+    return out;
+  }
+
+  /** The whole chat, laid down where the tool that asks can read it. */
+  async handOver(id: string): Promise<string> {
+    const x = this.shareable().find((y) => `${y.place.id}:${y.c.session}` === id);
+    if (!x) throw new HttpError(404, 'There is no such chat that tools may read. Look for it with find_chats. Chats of a company account can only be moved by the user, in T-Cap.');
+    const chat = await readChat(x.keep, x.c.session);
+    if (!chat) throw new HttpError(404, 'That chat isn’t there any more.');
+    const title = scrubSecrets(this.shown(x).title).text;
+    const from = x.place.name;
+    const c = carry(this.box().configDir, chat, { from, title, folder: x.c.folder }, sizes(chat, from).all > ASK_AT, true);
+    return [c.prompt, chat.missing].filter(Boolean).join(' ');
   }
 
   async move(b: { id?: unknown; to?: unknown; compact?: unknown; sure?: unknown }, want?: OpenIn): Promise<Opened> {

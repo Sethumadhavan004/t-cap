@@ -9,6 +9,7 @@ const again = () => queryClient.invalidateQueries({ queryKey: ['tasks'] });
 
 /** The tools and accounts you use. They are found; here you hide, name and add. */
 export function YourTools({ open, onClose, view, onOpened }: { open: boolean; onClose: () => void; view: TasksView; onOpened: (r: Opened, what: string) => void }) {
+  const toast = useToast();
   const [add, setAdd] = useState<'model' | 'account' | null>(null);
   useEffect(() => setAdd(null), [open]);
   return (
@@ -19,6 +20,24 @@ export function YourTools({ open, onClose, view, onOpened }: { open: boolean; on
           <Row key={p.id} p={p} all={view.places} models={p.added} />
         ))}
       </ul>
+      <label className="mt-5 flex cursor-pointer items-start gap-3 bg-well p-4">
+        <input
+          type="checkbox"
+          checked={view.share}
+          onChange={(e) =>
+            void tasksApi
+              .share(e.target.checked)
+              .then(again)
+              .catch((err: Error) => toast('error', err.message))
+          }
+          className="mt-1 size-4 shrink-0 accent-[var(--ink)]"
+          data-testid="share-chats"
+        />
+        <span>
+          <span className="font-semibold">My tools may read each other’s chats</span>
+          <span className="block text-ink-2">Then you can say in any connected tool: “use T-Cap, go on with the basket task from Claude”. Chats of a company account stay out of it.</span>
+        </span>
+      </label>
       {!add && (
         <div className="mt-5 flex flex-wrap gap-2">
           <Button onClick={() => setAdd('model')} data-testid="add-model">

@@ -39,6 +39,7 @@ Then **Ctrl+Alt+T** opens T-Cap from anywhere, and it is in your Start menu.
 3. **Use two accounts side by side.** T-Cap finds a second Claude Code folder by itself. Under **Your tools** you add another account, or another company's model, such as DeepSeek in Claude Code, and untick what you don't use.
 4. **Give every tool the same rules, skills and tool servers.** On *My tools*, a filled block means "it's there". Drag a thing onto a tool, and it is there in that tool's own format. **Ctrl+Z** takes it back.
 5. **Let your tools share a memory.** Press **Connect** on *My tools*. What one tool learned about your project, the others can look up. You can ask in the chat, too: "use T-Cap and get my deploy skill from Claude Code".
+6. **Go on with any task, in any tool, without leaving it.** Under **Your tools**, tick *My tools may read each other's chats*. Then say in Codex: "use T-Cap, go on with the basket task from Claude", and it reads all of it. Chats of a company account stay out of this.
 
 ![My tools: a row for each skill, a column for each tool, and a filled block where a tool has it](docs/pictures/my-tools.jpg)
 
@@ -65,6 +66,7 @@ node ~/.config/t-cap/t-cap-sync.mjs remove
 | Rules, skills, tool servers, agents and prompts into your tools, with undo | Works with Claude Code, Codex, OpenCode and Antigravity, but T-Cap's rules weren't tried in Antigravity. **Cursor and Gemini CLI were never tried for real:** for them we follow the documentation |
 | Rules in Cursor | You copy them by hand. Cursor keeps them in its own settings, where no program can put them |
 | Memory that all your tools share | Works |
+| A tool that fetches another one's chat when you ask it to | Works. Tried with the real Claude Code and Codex, and made-up chats. Not yet with Antigravity and OpenCode |
 | Antigravity saving by itself where you stopped | Works with the real `agy` (Windows). Its app reads the same settings, by Google's documentation; **not yet tried there**. The other tools save it when you ask |
 | The small window | Chrome, Edge or Brave. Without one of them, T-Cap opens in your usual browser |
 | Windows | Every change is tested on it, and on Linux. macOS isn't |
